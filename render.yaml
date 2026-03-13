@@ -1,0 +1,76 @@
+# Render deployment configuration for Self-Integrating AI Agent
+# Deploys three resources:
+# 1. agent-opencode-server: Multi-tenant OpenCode proxy (private service)
+# 2. agent-playground: Next.js web application (public)
+# 3. agent-db: PostgreSQL database (for Better Auth)
+
+services:
+  # OpenCode Proxy Server - handles AI agent sessions per customer
+  - type: pserv
+    name: agent-opencode-server
+    runtime: node
+    plan: pro
+    buildCommand: npm install && npm run build:server
+    startCommand: npm run start:server
+    disk:
+      name: opencode-data
+      mountPath: /var/data/opencode
+      sizeGB: 1
+    envVars:
+      - key: OPENCODE_BASE_PATH
+        value: /var/data/opencode
+      - key: OPENCODE_PROXY_PORT
+        value: "1337"
+      - key: OPENCODE_PROXY_HOST
+        value: "0.0.0.0"
+      - key: OPENROUTER_API_KEY
+        sync: false # Set in Render dashboard
+      - key: MEMBRANE_API_URI
+        value: https://api.getmembrane.com
+      - key: MEMBRANE_WORKSPACE_KEY
+        sync: false # Set in Render dashboard
+      - key: MEMBRANE_WORKSPACE_SECRET
+        sync: false # Set in Render dashboard
+
+  # Next.js Web Application
+  - type: web
+    name: agent-playground
+    runtime: node
+    plan: starter
+    buildCommand: npm install --include=dev && npm run build
+    startCommand: npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NEXT_PUBLIC_INTEGRATION_APP_API_URL
+        value: https://api.integration.app
+      - key: NEXT_PUBLIC_INTEGRATION_APP_UI_URL
+        value: https://ui.integration.app
+      - key: MEMBRANE_API_URI
+        value: https://api.getmembrane.com
+      - key: MEMBRANE_WORKSPACE_KEY
+        sync: false # Set in Render dashboard
+      - key: MEMBRANE_WORKSPACE_SECRET
+        sync: false # Set in Render dashboard
+      - key: BETTER_AUTH_SECRET
+        sync: false # Set in Render dashboard
+      # Auto-wired from Render Postgres
+      - key: DATABASE_URL
+        fromDatabase:
+          name: agent-db
+          property: connectionString
+      # Connect to the private OpenCode server
+      - key: OPENCODE_SERVER_HOST
+        fromService:
+          name: agent-opencode-server
+          type: pserv
+          property: host
+      - key: OPENCODE_SERVER_PORT
+        fromService:
+          name: agent-opencode-server
+          type: pserv
+          property: port
+
+databases:
+  - name: agent-db
+    plan: starter

@@ -10,7 +10,9 @@
     "db:migrate": "drizzle-kit migrate",
     "db:push": "drizzle-kit push",
     "db:studio": "drizzle-kit studio",
-    "opencode-server": "tsx scripts/opencode-server.mts"
+    "opencode-server": "tsx scripts/opencode-server.mts",
+    "build:server": "echo 'Server is TypeScript, no build needed'",
+    "start:server": "npx tsx scripts/opencode-server.mts"
   },
   "dependencies": {
     "@membranehq/react": "^0.15.9",
@@ -65,17 +67,6 @@
       "esbuild",
       "lightningcss",
       "sharp"
-    ],
-    "supportedArchitectures": {
-      "os": [
-        "current"
-      ],
-      "cpu": [
-        "arm64"
-      ],
-      "libc": [
-        "current"
-      ]
-    }
+    ]
   }
 }
