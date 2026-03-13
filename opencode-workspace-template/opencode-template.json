@@ -1,0 +1,60 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "autoupdate": false,
+  "share": "disabled",
+  "mcp": {
+    "membrane": {
+      "type": "local",
+      "command": ["node", "${MCP_PROXY_SCRIPT}"],
+      "enabled": true,
+      "environment": {
+        "MCP_URL": "${MEMBRANE_MCP_URL}",
+        "MCP_TOKEN": "${MEMBRANE_TOKEN}"
+      }
+    }
+  },
+  "agent": {
+    "plan": {
+      "disable": true
+    },
+    "build": {
+      "disable": true
+    },
+    "self-integration": {
+      "description": "General-purpose AI agent",
+      "prompt": "{file:./AGENTS.md}",
+      "mode": "primary",
+      "tools": {
+        "membrane*": true,
+        "todowrite": true,
+        "todoread": true,
+        "webfetch": true,
+        "write": false,
+        "edit": false,
+        "bash": false,
+        "read": false,
+        "grep": false,
+        "glob": false,
+        "list": false,
+        "patch": false
+      },
+      "permission": {
+        "membrane*": "allow",
+        "webfetch": "allow",
+        "edit": "allow",
+        "bash": {
+          "*": "allow",
+          "git push": "ask"
+        }
+      },
+      "model": "openrouter/anthropic/claude-sonnet-4.5"
+    }
+  },
+  "provider": {
+    "openrouter": {
+      "options": {
+        "apiKey": "${OPENROUTER_API_KEY}"
+      }
+    }
+  }
+}

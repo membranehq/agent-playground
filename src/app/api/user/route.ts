@@ -1,0 +1,85 @@
+import { eq } from "drizzle-orm";
+import { NextResponse } from "next/server";
+import { auth } from "@/lib/auth";
+import { db } from "@/lib/db";
+import { users } from "@/lib/db/schema";
+
+export async function GET(request: Request) {
+  try {
+    const session = await auth.api.getSession({
+      headers: request.headers,
+    });
+
+    if (!session?.user) {
+      return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    }
+
+    const userData = await db.query.users.findFirst({
+      where: eq(users.id, session.user.id),
+      columns: {
+        id: true,
+        name: true,
+        email: true,
+        image: true,
+        isAnonymous: true,
+      },
+    });
+
+    if (!userData) {
+      return NextResponse.json({ error: "User not found" }, { status: 404 });
+    }
+
+    return NextResponse.json(userData);
+  } catch (error) {
+    console.error("Failed to get user:", error);
+    return NextResponse.json(
+      { error: error instanceof Error ? error.message : "Failed to get user" },
+      { status: 500 }
+    );
+  }
+}
+
+export async function PATCH(request: Request) {
+  try {
+    const session = await auth.api.getSession({
+      headers: request.headers,
+    });
+
+    if (!session?.user) {
+      return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    }
+
+    const body = await request.json();
+    const updates: { name?: string; email?: string } = {};
+
+    if (body.name !== undefined) {
+      updates.name = body.name;
+    }
+    if (body.email !== undefined) {
+      updates.email = body.email;
+    }
+
+    await db.update(users).set(updates).where(eq(users.id, session.user.id));
+
+    return NextResponse.json({ success: true });
+  } catch (error) {
+    console.error("Failed to update user:", error);
+
+    const message = error instanceof Error ? error.message : String(error);
+    if (
+      message.includes("UNIQUE constraint failed") ||
+      message.includes("unique constraint") ||
+      message.includes("duplicate key")
+    ) {
+      return NextResponse.json(
+        { error: "This email is already in use. Please try a different one." },
+        { status: 409 }
+      );
+    }
+
+    return NextResponse.json(
+      { error: message || "Failed to update user" },
+      { status: 500 }
+    );
+  }
+}

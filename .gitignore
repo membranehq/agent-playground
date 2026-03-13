@@ -1,0 +1,39 @@
+# Dependencies
+node_modules/
+
+# Next.js
+.next/
+out/
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# OpenCode customer data
+opencode-customers/workspaces/*
+opencode-customers/data/*
+!opencode-customers/workspaces/.gitkeep
+!opencode-customers/data/.gitkeep
+
+# Build
+tsconfig.tsbuildinfo
+
+# Screenshots (dev artifacts)
+*.png
+
+# OS
+.DS_Store
+
+# Logs
+*.log
+
+# Drizzle
+drizzle/
+
+# IDE
+.idea/
+.vscode/
+
+# Claude Code
+.claude/
