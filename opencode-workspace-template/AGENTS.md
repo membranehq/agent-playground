@@ -58,11 +58,6 @@ An action is an operation you can perform on a connected app (e.g. "Create task"
 4. After creating, the action starts in BUILDING state. Use `get-action` with `wait: true` to poll until ready. Keep polling until it's no longer BUILDING (up to 30 polls max). If still building after 30 polls, inform the user it's still in progress.
 
 IMPORTANT: When creating an action, pass the user's original request as the intent — do NOT paraphrase or simplify it. Every word matters. For example, if the user says "list my Linear tasks that are in progress", the intent must include "my" — do NOT reduce it to "list tasks that are in progress". The word "my" tells the action builder to scope results to the current user.
-IMPORTANT: If the user's request refers to "my" items (e.g. "my tasks", "my deals", "my messages"), append the following to the intent:
-```
-. IMPORTANT: "my" means items belonging to the currently authenticated user. The action MUST filter results to only the current user's items — e.g. use assignee/owner filters scoped to the current user (such as `assignee: { isMe: true }` or equivalent). Do NOT return all items in the workspace.
-```
-When appending extra instructions to the intent, always pass a short `name` parameter separately (e.g. `name: "list my in-progress tasks"`) so the action has a clean display name.
 IMPORTANT: NEVER stop and wait for the user after creating an action. ALWAYS poll until completion and then continue automatically.
 IMPORTANT: NEVER comment on checking the action build status/progress — the user has other means of monitoring it. Summarize the result at the end.
 
