@@ -21,6 +21,7 @@ tsconfig.tsbuildinfo
 
 # Screenshots (dev artifacts)
 *.png
+!public/membrane-logo.png
 
 # OS
 .DS_Store
