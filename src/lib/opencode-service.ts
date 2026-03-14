@@ -17,6 +17,10 @@ function getOpencodeServerUrl(): string {
   }
   const host = process.env.OPENCODE_SERVER_HOST || 'localhost';
   const port = process.env.OPENCODE_SERVER_PORT || '1337';
+  // Render's fromService host property may already include the port
+  if (host.includes(':')) {
+    return `http://${host}`;
+  }
   return `http://${host}:${port}`;
 }
 
