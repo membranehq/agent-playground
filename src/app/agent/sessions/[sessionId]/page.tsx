@@ -380,10 +380,10 @@ export default function SessionPage() {
   return (
     <div className="flex flex-col h-full">
       {/* Header Bar */}
-      <div className="flex items-center justify-between px-4 py-2 border-b border-border shrink-0">
+      <div className="flex items-center justify-between px-2 sm:px-4 py-2 border-b border-border shrink-0">
         <Button variant="ghost" size="sm" onClick={() => router.push('/agent')}>
-          <Home className="w-4 h-4 mr-2" />
-          Home
+          <Home className="w-4 h-4 sm:mr-2" />
+          <span className="hidden sm:inline">Home</span>
         </Button>
         <AgentSessionsDropdown onNewChat={createNewSession} isCreating={false} />
       </div>
@@ -410,7 +410,7 @@ export default function SessionPage() {
             </div>
           ) : (
             <Conversation className="flex-1">
-              <ConversationContent className="max-w-3xl mx-auto px-4 py-6">
+              <ConversationContent className="max-w-3xl mx-auto px-2 sm:px-4 py-6">
                 {messages.map((message) => (
                   <ChatMessage
                     key={message.id}
@@ -443,16 +443,16 @@ export default function SessionPage() {
           )}
 
           {/* Input Area */}
-          <div className="px-4 py-3 shrink-0">
+          <div className="px-2 sm:px-4 py-3 shrink-0">
             <form onSubmit={handleSubmit} className="max-w-3xl mx-auto">
-              <div className="flex gap-3 items-center">
+              <div className="flex gap-2 sm:gap-3 items-center">
                 <input
                   type="text"
                   value={input}
                   onChange={(e) => setInput(e.target.value)}
                   placeholder="Type your message..."
                   disabled={isLoading}
-                  className="flex-1 px-4 py-3 bg-background border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary text-foreground placeholder:text-muted-foreground disabled:opacity-50"
+                  className="flex-1 min-w-0 px-3 sm:px-4 py-3 bg-background border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary text-foreground placeholder:text-muted-foreground disabled:opacity-50"
                 />
                 {isLoading ? (
                   <Button
@@ -460,12 +460,12 @@ export default function SessionPage() {
                     variant="outline"
                     size="icon"
                     onClick={handleInterrupt}
-                    className="h-12 w-12 rounded-full border-destructive text-destructive hover:bg-destructive hover:text-destructive-foreground"
+                    className="h-10 w-10 sm:h-12 sm:w-12 shrink-0 rounded-full border-destructive text-destructive hover:bg-destructive hover:text-destructive-foreground"
                   >
                     <Square className="w-4 h-4 fill-current" />
                   </Button>
                 ) : (
-                  <Button type="submit" disabled={!input.trim()} size="icon" className="h-12 w-12 rounded-full">
+                  <Button type="submit" disabled={!input.trim()} size="icon" className="h-10 w-10 sm:h-12 sm:w-12 shrink-0 rounded-full">
                     <ArrowRight className="w-5 h-5" />
                   </Button>
                 )}

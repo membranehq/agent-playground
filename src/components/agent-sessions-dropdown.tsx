@@ -82,15 +82,15 @@ export function AgentSessionsDropdown({ onNewChat, isCreating }: AgentSessionsDr
   return (
     <div className="flex items-center gap-2">
       <Button onClick={onNewChat} disabled={isCreating} size="sm" variant="ghost">
-        <Plus className="w-4 h-4 mr-2" />
-        New Chat
+        <Plus className="w-4 h-4 sm:mr-2" />
+        <span className="hidden sm:inline">New Chat</span>
       </Button>
 
       <DropdownMenu open={isOpen} onOpenChange={setIsOpen}>
         <DropdownMenuTrigger asChild>
           <Button variant="ghost" size="sm">
-            <History className="w-4 h-4 mr-2" />
-            Previous Sessions
+            <History className="w-4 h-4 sm:mr-2" />
+            <span className="hidden sm:inline">Previous Sessions</span>
           </Button>
         </DropdownMenuTrigger>
         <DropdownMenuContent align="end" className="w-80">

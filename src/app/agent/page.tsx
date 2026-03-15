@@ -121,7 +121,7 @@ export default function AgentPage() {
 
       {/* Main Content */}
       <div className="flex-1 overflow-y-auto -mx-4 px-4">
-        <div className="max-w-3xl mx-auto px-6 py-12">
+        <div className="max-w-3xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
           {/* Logo/Icon - Membrane Agent */}
           <div className="flex justify-center mb-6">
             <img src="/membrane-logo.png" alt="Membrane" className="w-16 h-16" />
@@ -129,8 +129,8 @@ export default function AgentPage() {
 
           {/* Welcome Text */}
           <div className="text-center mb-8">
-            <h1 className="text-2xl font-semibold text-foreground mb-2">Welcome to the Self-integrating AI Agent</h1>
-            <p className="text-muted-foreground">
+            <h1 className="text-xl sm:text-2xl font-semibold text-foreground mb-2">Welcome to the Self-integrating AI Agent</h1>
+            <p className="text-sm sm:text-base text-muted-foreground">
               I build integrations on the fly. Tell me how I can help you automate tasks across your apps and services.
             </p>
           </div>
@@ -161,59 +161,11 @@ export default function AgentPage() {
             </div>
           )}
 
-          {/* Example Cards - Hints */}
-          <div className="mb-8">
-            <h2 className="text-sm font-medium text-muted-foreground mb-3">Try asking</h2>
-            <div className="grid grid-cols-2 gap-3">
-              <button
-                onClick={() => handleExampleClick('List my Linear tasks that are in progress')}
-                disabled={isCreating}
-                className="p-4 text-left border border-border rounded-lg hover:bg-accent transition-colors disabled:opacity-50 cursor-pointer"
-              >
-                <div className="flex items-center gap-2 mb-1">
-                  <span className="text-blue-500">●</span>
-                  <span className="font-medium text-foreground">List my Linear tasks</span>
-                </div>
-                <div className="text-sm text-muted-foreground">See your in-progress work</div>
-              </button>
-
-              <div
-                className="p-4 text-left border border-border rounded-lg opacity-50 cursor-default"
-              >
-                <div className="flex items-center gap-2 mb-1">
-                  <span className="text-purple-500">■</span>
-                  <span className="font-medium text-foreground">Summarize Calendar</span>
-                </div>
-                <div className="text-sm text-muted-foreground">Get your schedule overview</div>
-              </div>
-
-              <div
-                className="p-4 text-left border border-border rounded-lg opacity-50 cursor-default"
-              >
-                <div className="flex items-center gap-2 mb-1">
-                  <span className="text-orange-500">■</span>
-                  <span className="font-medium text-foreground">Search HubSpot</span>
-                </div>
-                <div className="text-sm text-muted-foreground">Find contacts and companies</div>
-              </div>
-
-              <div
-                className="p-4 text-left border border-border rounded-lg opacity-50 cursor-default"
-              >
-                <div className="flex items-center gap-2 mb-1">
-                  <span className="text-green-500">■</span>
-                  <span className="text-pink-500">■</span>
-                  <span className="font-medium text-foreground">Sync Slack to Notion</span>
-                </div>
-                <div className="text-sm text-muted-foreground">Connect your apps together</div>
-              </div>
-            </div>
-          </div>
         </div>
       </div>
 
       {/* Bottom Input Section */}
-      <div className="p-4">
+      <div className="px-2 sm:px-4 py-4">
         <div className="max-w-3xl mx-auto">
           {isCreating ? (
             <div className="flex justify-center">
@@ -221,15 +173,15 @@ export default function AgentPage() {
             </div>
           ) : (
             <form onSubmit={handleSubmit}>
-              <div className="flex gap-3 items-center">
+              <div className="flex gap-2 sm:gap-3 items-center">
                 <input
                   type="text"
                   value={input}
                   onChange={(e) => setInput(e.target.value)}
                   placeholder="Ask me to help with your tasks and integrations..."
-                  className="flex-1 px-4 py-3 bg-background border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary text-foreground placeholder:text-muted-foreground"
+                  className="flex-1 min-w-0 px-3 sm:px-4 py-3 bg-background border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary text-foreground placeholder:text-muted-foreground text-sm sm:text-base"
                 />
-                <Button type="submit" disabled={!input.trim()} size="icon" className="h-12 w-12 rounded-full">
+                <Button type="submit" disabled={!input.trim()} size="icon" className="h-10 w-10 sm:h-12 sm:w-12 shrink-0 rounded-full">
                   <ArrowRight className="w-5 h-5" />
                 </Button>
               </div>
