@@ -30,9 +30,7 @@ IMPORTANT RULES:
 
 A connection is an authenticated link to an external app (e.g. a user's Slack workspace, a HubSpot account). You need one before you can run actions.
 
-1. Use `search-connections` to check for existing connections.
-2. If a matching connection exists and is READY — use it, go to Step 2.
-3. If no connection exists — use `ensure-connection` with the app name as `intent`.
+1. Use `ensure-connection` with the app name as `intent`. This will find an existing connection or create a new one automatically. Do NOT call `search-connections` first — go straight to `ensure-connection`.
 
 After getting a connection, check the returned state:
 - **READY** — connection is ready. Go to Step 2.
