@@ -114,6 +114,9 @@ export function MessagePart({ part, onConnectionComplete, onShowMembraneDetails 
                 connectUrl={output.clientAction.uiUrl}
                 requestId={output.id}
                 status="pending"
+                onConnectionComplete={(connectionId) => {
+                  onConnectionComplete?.(output.name || 'External App', connectionId);
+                }}
               />
             );
           }
