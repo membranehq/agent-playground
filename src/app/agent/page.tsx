@@ -1,7 +1,7 @@
 'use client';
 
-import { useRouter } from 'next/navigation';
-import { useState, useEffect, useCallback } from 'react';
+import { useRouter, useSearchParams } from 'next/navigation';
+import { useState, useEffect, useCallback, useRef } from 'react';
 import { useSession } from '@/lib/auth-client';
 import { getAgentHeaders } from '@/lib/agent-api';
 import { Button } from '@/components/ui/button';
@@ -21,11 +21,13 @@ interface Session {
 
 export default function AgentPage() {
   const router = useRouter();
+  const searchParams = useSearchParams();
   const { data: session } = useSession();
   const [input, setInput] = useState('');
   const [isCreating, setIsCreating] = useState(false);
   const [sessions, setSessions] = useState<Session[]>([]);
   const [isLoadingSessions, setIsLoadingSessions] = useState(false);
+  const autoTriggeredRef = useRef(false);
 
   const loadSessions = useCallback(async () => {
     if (!session?.user) return;
@@ -93,6 +95,15 @@ export default function AgentPage() {
       setIsCreating(false);
     }
   };
+
+  // Auto-create session from ?message= query param (e.g. from website hero chatbox)
+  useEffect(() => {
+    const message = searchParams.get('message');
+    if (message && session?.user && !autoTriggeredRef.current) {
+      autoTriggeredRef.current = true;
+      createSessionAndNavigate(message);
+    }
+  }, [searchParams, session?.user]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
