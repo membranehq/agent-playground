@@ -107,7 +107,7 @@ export function MessagePart({ part, onConnectionComplete, onShowMembraneDetails 
       ) {
         try {
           const output = typeof part.state.output === 'string' ? JSON.parse(part.state.output) : part.state.output;
-          if (output.state === 'CLIENT_ACTION_REQUIRED' && output.clientAction?.uiUrl) {
+          if (output.state === 'CLIENT_ACTION_REQUIRED' && output.clientAction?.uiUrl && !output.archived) {
             return (
               <MembraneConnectionRequest
                 appName={output.name || 'External App'}
