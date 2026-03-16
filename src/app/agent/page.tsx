@@ -1,7 +1,7 @@
 'use client';
 
 import { useRouter, useSearchParams } from 'next/navigation';
-import { useState, useEffect, useCallback, useRef } from 'react';
+import { Suspense, useState, useEffect, useCallback, useRef } from 'react';
 import { useSession } from '@/lib/auth-client';
 import { getAgentHeaders } from '@/lib/agent-api';
 import { Button } from '@/components/ui/button';
@@ -20,6 +20,18 @@ interface Session {
 }
 
 export default function AgentPage() {
+  return (
+    <Suspense fallback={
+      <div className="flex items-center justify-center h-full">
+        <p className="text-muted-foreground">Loading...</p>
+      </div>
+    }>
+      <AgentPageContent />
+    </Suspense>
+  );
+}
+
+function AgentPageContent() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const { data: session } = useSession();
