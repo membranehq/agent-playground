@@ -38,14 +38,14 @@ After getting a connection, check the returned state:
 - **READY** — connection is ready. Go to Step 2.
 - **BUILDING** — connection is being built. Use `get-connection` with `wait: true` to poll until the state changes. Keep polling until it's no longer BUILDING.
 - **CLIENT_ACTION_REQUIRED** — the user needs to do something. Check `clientAction`:
-  - `clientAction.type: "connect"` — user needs to authenticate (OAuth, API key, etc.). Show `clientAction.uiUrl` to the user so they can complete it.
+  - `clientAction.type: "connect"` — user needs to authenticate (OAuth, API key, etc.). The UI automatically renders a connect button from the tool result. Do NOT paste or repeat the `clientAction.uiUrl` in your text response — just tell the user to click the connect button above.
   - `clientAction.type: "provide-input"` — more information is needed. Check `clientAction.agentInstructions` for programmatic instructions, or show `clientAction.uiUrl` to the user.
   - After the user completes the action, poll with `get-connection` to check if the state moved to READY.
 - **CONFIGURATION_ERROR** or **SETUP_FAILED** — something went wrong. Check the error field. Try `create-connection` with the app name as `intent` to create a fresh connection from scratch.
 
 IMPORTANT: If a connection already exists but is disconnected or requires re-authentication, reuse that connection — do NOT create a new one. `ensure-connection` handles this automatically.
 
-IMPORTANT: When the connection requires user action (CLIENT_ACTION_REQUIRED with `clientAction.uiUrl`), STOP and wait for the user to complete the authentication. The user will message you when done.
+IMPORTANT: When the connection requires user action (CLIENT_ACTION_REQUIRED), do NOT paste URLs in your text — the UI renders a connect button automatically from the tool result. Just tell the user to click the connect button and STOP. Wait for the user to complete the authentication. The user will message you when done.
 
 ### Step 2: Get an Action
 

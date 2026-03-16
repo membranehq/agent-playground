@@ -2,6 +2,7 @@
 
 import { ToolExecution } from './tool-execution';
 import { ConnectionRequest } from './connection-request';
+import { MembraneConnectionRequest } from './membrane-connection-request';
 import { McpUiFrame } from './mcp-ui-frame';
 import { Reasoning, ReasoningTrigger, ReasoningContent } from './ai-elements/reasoning';
 
@@ -93,6 +94,26 @@ export function MessagePart({ part, onConnectionComplete, onShowMembraneDetails 
                   content: [{ type: 'text', text: JSON.stringify(output) }],
                   structuredContent: output,
                 }}
+              />
+            );
+          }
+        } catch {}
+      }
+
+      // Render connect button when ensure-connection or get-connection returns CLIENT_ACTION_REQUIRED
+      if (
+        (part.tool === 'membrane_ensure-connection' || part.tool === 'membrane_get-connection' || part.tool === 'membrane_create-connection') &&
+        part.state?.output
+      ) {
+        try {
+          const output = typeof part.state.output === 'string' ? JSON.parse(part.state.output) : part.state.output;
+          if (output.state === 'CLIENT_ACTION_REQUIRED' && output.clientAction?.uiUrl) {
+            return (
+              <MembraneConnectionRequest
+                appName={output.name || 'External App'}
+                connectUrl={output.clientAction.uiUrl}
+                requestId={output.id}
+                status="pending"
               />
             );
           }

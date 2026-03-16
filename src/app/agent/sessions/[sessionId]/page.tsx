@@ -8,6 +8,7 @@ import { Loader } from '@/components/ai-elements/loader';
 import { Button } from '@/components/ui/button';
 import { Square, ArrowRight, Home } from 'lucide-react';
 import { AgentSessionsDropdown } from '@/components/agent-sessions-dropdown';
+import { MembraneLogo } from '@/components/membrane-logo';
 import { ChatMessage } from '@/components/chat-message';
 import { ResizablePanelLayout } from '@/components/resizable-panel-layout';
 import { MembraneAgentSidebar } from '@/components/membrane-agent-sidebar';
@@ -381,10 +382,19 @@ export default function SessionPage() {
     <div className="flex flex-col h-full">
       {/* Header Bar */}
       <div className="flex items-center justify-between px-2 sm:px-4 py-2 border-b border-border shrink-0">
-        <Button variant="ghost" size="sm" onClick={() => router.push('/agent')}>
-          <Home className="w-4 h-4 sm:mr-2" />
-          <span className="hidden sm:inline">Home</span>
-        </Button>
+        <div className="flex items-center gap-1">
+          <Button variant="ghost" size="sm" onClick={() => router.push('/agent')}>
+            <Home className="w-4 h-4 sm:mr-2" />
+            <span className="hidden sm:inline">Home</span>
+          </Button>
+          <Button variant="outline" size="sm" asChild>
+            <a href="https://getmembrane.com/" target="_blank" rel="noopener noreferrer">
+              <MembraneLogo className="w-4 h-4" />
+              <span className="hidden sm:inline">Add Membrane to your agent</span>
+              <span className="sm:hidden">Get Membrane</span>
+            </a>
+          </Button>
+        </div>
         <AgentSessionsDropdown onNewChat={createNewSession} isCreating={false} />
       </div>
 
